@@ -1,0 +1,53 @@
+
+
+
+
+
+import pickle
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+import os
+
+print("Starting scaler creation...")
+
+# Dataset location
+file_path = r"C:\Users\HomePC\Desktop\folder 4\Concrete_Data.xls"
+
+# Check dataset
+if not os.path.exists(file_path):
+    print("❌ Dataset not found!")
+    print(file_path)
+    exit()
+
+print("✅ Dataset found!")
+
+# Load dataset
+df = pd.read_excel(
+    file_path,
+    engine="calamine"
+)
+
+print("✅ Dataset loaded successfully!")
+
+# Select input features
+X = df.iloc[:, :-1]
+
+print("Training scaler...")
+
+# Create scaler
+scaler = StandardScaler()
+
+# Fit scaler
+scaler.fit(X)
+
+# Save scaler inside your Streamlit project folder
+save_path = r"C:\Users\HomePC\Desktop\CONCRETE streamcloud\concrete_scaler.pkl"
+
+with open(save_path, "wb") as f:
+    pickle.dump(scaler, f)
+
+print("==============================")
+print("✅ concrete_scaler.pkl created!")
+print("Saved here:")
+print(save_path)
+print("==============================")
